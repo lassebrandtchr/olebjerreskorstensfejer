@@ -525,10 +525,10 @@
       <div class="r-2" style="display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,4vw,44px);align-items:flex-start">
         <div style="background:#fffdf8;border:1px solid rgba(217,154,43,.4);border-radius:24px;padding:clamp(28px,3.5vw,36px);box-shadow:0 30px 64px -42px rgba(23,19,14,.3)">
           <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-            <div style="text-align:center;padding:34px 10px">
+            <div role="status" style="text-align:center;padding:10px 10px 34px">
               <div style="width:64px;height:64px;border-radius:50%;background:#d99a2b;color:#17130e;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-weight:800">✓</div>
               <h3 style="font-family:'Apple Garamond',Garamond,serif;font-weight:800;font-size:23px;margin-bottom:8px">Din mail er klar</h3>
-              <p style="color:#6f6659">Tryk send i dit mailprogram, så får vi beskeden. Åbnede det ikke, så skriv til <a href="mailto:bjerre@skorstensfejer.nu" style="color:inherit">bjerre@skorstensfejer.nu</a> eller ring på <a href="tel:+4526708066" style="color:inherit">26 70 80 66</a>.</p>
+              <p style="color:#6f6659">Tryk send i dit mailprogram, så får vi beskeden. Åbnede det ikke, så står din tekst stadig herunder. Skriv til <a href="mailto:bjerre@skorstensfejer.nu" style="color:inherit">bjerre@skorstensfejer.nu</a> eller ring på <a href="tel:+4526708066" style="color:inherit">26 70 80 66</a>.</p>
             </div>
           </sc-if>
           <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
@@ -543,7 +543,7 @@
               <label style="display:grid;gap:6px;font-size:13px;font-weight:600;color:#4c463c">Emne<input value="{{ f.emne }}" onInput="{{ onEmne }}" style="background:#fff;color:#241d16;border:1px solid rgba(23,19,14,.16);border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#d99a2b;box-shadow:0 0 0 3px rgba(217,154,43,.18);outline:none"></label>
               <label style="display:grid;gap:6px;font-size:13px;font-weight:600;color:#4c463c">Meddelelse<textarea value="{{ f.besked }}" onInput="{{ onBesked }}" rows="5" style="background:#fff;color:#241d16;border:1px solid rgba(23,19,14,.16);border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;resize:vertical;transition:border-color .3s ease,box-shadow .3s ease" style-focus="border-color:#d99a2b;box-shadow:0 0 0 3px rgba(217,154,43,.18);outline:none"></textarea></label>
               <p style="font-size:12.5px;color:#9a8f7d">Alle felter markeret med * skal udfyldes.</p>
-              <button type="submit" style="background:#d99a2b;color:#17130e;font-weight:800;font-size:15.5px;padding:16px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,background .3s ease" style-hover="transform:translateY(-3px);box-shadow:0 20px 38px -14px rgba(217,154,43,.8);background:#e6aa38">Send besked</button>
+              <button type="submit" style="background:#d99a2b;color:#17130e;font-weight:800;font-size:15.5px;padding:16px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,background .3s ease" style-hover="transform:translateY(-3px);box-shadow:0 20px 38px -14px rgba(217,154,43,.8);background:#e6aa38">Åbn som mail</button>
             </div>
           </form>
           </sc-if>
@@ -869,7 +869,7 @@ class Component extends DCLogic {
         {name:'Faguddannet svend',role:'Skorstensfejer',tlf:'26 70 80 66',mail:'bjerre@skorstensfejer.nu',slot:'staff-2',photo:false,noPhoto:true},
         {name:'Faguddannet svend',role:'Skorstensfejer',tlf:'26 70 80 66',mail:'bjerre@skorstensfejer.nu',slot:'staff-3',photo:false,noPhoto:true}
       ],
-      f:this.state.f, sent:this.state.sent, notSent:!this.state.sent, submit:(e)=>this.submit(e),
+      f:this.state.f, sent:this.state.sent, notSent:true, submit:(e)=>this.submit(e),
       onNavn:this.onField('navn'), onEmail:this.onField('email'), onTlf:this.onField('tlf'), onEmne:this.onField('emne'), onBesked:this.onField('besked')
     };
   }
