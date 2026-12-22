@@ -527,8 +527,8 @@
           <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
             <div style="text-align:center;padding:34px 10px">
               <div style="width:64px;height:64px;border-radius:50%;background:#d99a2b;color:#17130e;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-weight:800">✓</div>
-              <h3 style="font-family:'Apple Garamond',Garamond,serif;font-weight:800;font-size:23px;margin-bottom:8px">Tak for din besked!</h3>
-              <p style="color:#6f6659">Vi vender tilbage til dig hurtigst muligt.</p>
+              <h3 style="font-family:'Apple Garamond',Garamond,serif;font-weight:800;font-size:23px;margin-bottom:8px">Din mail er klar</h3>
+              <p style="color:#6f6659">Tryk send i dit mailprogram, så får vi beskeden. Åbnede det ikke, så skriv til <a href="mailto:bjerre@skorstensfejer.nu" style="color:inherit">bjerre@skorstensfejer.nu</a> eller ring på <a href="tel:+4526708066" style="color:inherit">26 70 80 66</a>.</p>
             </div>
           </sc-if>
           <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
@@ -611,7 +611,9 @@ class Component extends DCLogic {
     top(); requestAnimationFrame(top); setTimeout(top,0); }; }
   setPri(t){ return ()=>this.setState({priTab:t}); }
   onField(k){ return (e)=>{ const v=e.target.value; this.setState(s=>({f:{...s.f,[k]:v}})); }; }
-  submit(e){ if(e&&e.preventDefault)e.preventDefault(); this.setState({sent:true}); }
+  /* Der er ingen modtager på en server. Beskeden åbnes derfor færdigskrevet i kundens eget mailprogram. */
+  mailUrl(f){ return 'mailto:bjerre@skorstensfejer.nu?subject='+encodeURIComponent(f.emne||'Besked fra hjemmesiden')+'&body='+encodeURIComponent([f.besked,'','Navn: '+f.navn,'Telefon: '+f.tlf,'E-mail: '+f.email].join('\r\n')); }
+  submit(e){ if(e&&e.preventDefault)e.preventDefault(); window.location.href=this.mailUrl(this.state.f); this.setState({sent:true}); }
 
   // ---------- lifecycle ----------
   componentDidMount(){
